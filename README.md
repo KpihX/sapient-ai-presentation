@@ -13,7 +13,8 @@ The current frontend source of truth lives directly in this repository under `fr
 
 ## Live links 🌐
 
-- Web application: [Sapient-AI on Vercel](https://insight-rose.vercel.app)
+- Web application: [Sapient-AI](https://sapient-ai.kpihx-labs.com)
+- API endpoint: [Sapient-AI API](https://sapient-api.kpihx-labs.com/health)
 - Documentation mirror: [Sapient-AI presentation](https://kpihx.github.io/sapient-ai-presentation/#/README.md)
 
 That split is intentional:
@@ -79,7 +80,7 @@ WhatsApp admin message
 -> validated overlay in Home + Calendar
 ```
 
-The Sapient-AI frontend is deployed on Vercel, while the backend remains hosted through the published n8n endpoints and uses the unified `sapient-ai` runtime naming across workflows, containers and APIs.
+The Sapient-AI frontend is self-hosted in Docker (Vite + Nginx) behind Traefik and Cloudflare Tunnel, while ingestion is orchestrated by the 11-node n8n pipeline and backed by FastAPI + MongoDB under unified `sapient-ai` naming.
 
 ## Provenance note 📦
 
@@ -96,17 +97,17 @@ For implementation work, always start in `frontend/` or `backend/`.
 The monorepo now ships a reproducible, provider-agnostic stack. See [ARCHITECTURE.md](ARCHITECTURE.md) for the full topology.
 
 ```text
-frontend/ (Vite + nginx)  ->  sapient-api (FastAPI)  ->  MongoDB + Qdrant
+frontend/ (Vite + nginx)  ->  sapient-api (FastAPI)  ->  MongoDB
                                        |
                                        +--> NVIDIA NIM (OpenAI-compatible, NVIDIA_API_KEY)
-                                       +--> WhatsApp bridge (Baileys) + IMAP/SMTP mail
-                                       +--> n8n (auto-imported proxy workflows)
+                                       +--> WhatsApp bridge (Baileys multi-session QR) + Google OAuth2 (Gmail & Calendar)
+                                       +--> n8n (11-node ingestion pipeline)
 ```
 
 Everything is configurable through root `.env` (template: `.env.example`) and `backend/config.jsonc`:
 
 ```text
-Secrets/overrides : NVIDIA_API_KEY, IMAP_*, SMTP_*, WA_PHONE, public Traefik hosts
+Secrets/overrides : NVIDIA_API_KEY, JWT_SECRET, SAPIENT_ADMIN_PASSWORD, GOOGLE_CLIENT_ID/SECRET, public Traefik hosts
 Defaults/models   : backend/config.jsonc
 Ports             : docker-compose.override.example.yml (local only)
 ```
@@ -117,8 +118,8 @@ Ports             : docker-compose.override.example.yml (local only)
 cd sapient-ai
 make setup                  # copies .env + override templates, installs deps
 # fill NVIDIA_API_KEY in .env (optional locally: deterministic fallback is used)
-make up                     # builds and starts mongo, qdrant, api, wa-bridge, n8n, frontend
-make smoke                  # 9 published-API checks against http://localhost:8000
+make up                     # builds and starts mongo, api, wa-bridge, n8n, frontend
+make smoke                  # published-API checks against http://localhost:8000
 make demo-reset             # restore the deterministic demo baseline
 ```
 
