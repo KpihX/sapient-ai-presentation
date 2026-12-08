@@ -1,13 +1,13 @@
 # Technical Solution Submission
 
-> **SapientAI — lightweight by design**
+> **Sapient-AI — lightweight by design**
 
 ## Quick Access
 
 For fast review, the three main public entry points are:
 
-- GitHub repository: [https://github.com/KpihX/insight](https://github.com/KpihX/insight)
-- Documentation / presentation: [https://kpihx.github.io/insight-presentation/#/README.md](https://kpihx.github.io/insight-presentation/#/README.md)
+- GitHub repository: [https://github.com/KpihX/sapient-ai](https://github.com/KpihX/sapient-ai)
+- Documentation / presentation: [https://kpihx.github.io/sapient-ai-presentation/#/README.md](https://kpihx.github.io/sapient-ai-presentation/#/README.md)
 - Live web application: [https://insight-rose.vercel.app](https://insight-rose.vercel.app)
 
 ## 1. Problem First
@@ -193,7 +193,7 @@ The architecture is intentionally simple to understand:
 
 ```text
 Frontend
-SapientAI web application
+Sapient-AI web application
 -> deployed on Vercel
 
 Backend
@@ -213,7 +213,7 @@ Email / messaging / portal input
 -> normalized event
 -> AI classification
 -> API response
--> SapientAI frontend
+-> Sapient-AI frontend
 ```
 
 Current public stack:
@@ -259,15 +259,15 @@ It also gives a lightweight synthetic reading of the teacher's current state.
 
 ### Source Code
 
-- GitHub repository: [https://github.com/KpihX/insight](https://github.com/KpihX/insight)
+- GitHub repository: [https://github.com/KpihX/sapient-ai](https://github.com/KpihX/sapient-ai)
 
 ### Technical Documentation
 
-- Documentation / presentation: [https://kpihx.github.io/insight-presentation/#/README.md](https://kpihx.github.io/insight-presentation/#/README.md)
+- Documentation / presentation: [https://kpihx.github.io/sapient-ai-presentation/#/README.md](https://kpihx.github.io/sapient-ai-presentation/#/README.md)
 
 ### Live Web Application
 
-- SapientAI web application: [https://insight-rose.vercel.app](https://insight-rose.vercel.app)
+- Sapient-AI web application: [https://insight-rose.vercel.app](https://insight-rose.vercel.app)
 
 For additional technical details, the documentation mirror above is the main public entry point.
 
@@ -520,7 +520,7 @@ For the fastest and clearest understanding of the project, we recommend this ord
 
 ### 1. Read the public documentation
 
-- [https://kpihx.github.io/insight-presentation/#/README.md](https://kpihx.github.io/insight-presentation/#/README.md)
+- [https://kpihx.github.io/sapient-ai-presentation/#/README.md](https://kpihx.github.io/sapient-ai-presentation/#/README.md)
 
 ### 2. Open the live application
 
@@ -565,7 +565,7 @@ Our answer is:
 ```text
 n8n backend for orchestration
 -> AI for structured understanding
--> SapientAI frontend for teacher-facing action
+-> Sapient-AI frontend for teacher-facing action
 -> human validation for timetable changes
 ```
 
@@ -579,7 +579,7 @@ This keeps the system:
 Most importantly, it keeps the product aligned with its core identity:
 
 ```text
-SapientAI
+Sapient-AI
 lightweight by design
 ```
 

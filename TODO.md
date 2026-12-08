@@ -33,7 +33,7 @@
 ## Product Direction 🧭
 - [ ] Add acknowledgment tracking semantics beyond `handled` and `archived`.
 - [ ] Add role-specific dashboards for parents and secretariat.
-- [ ] Introduce retrieval-assisted chat on top of `insight_school_events`.
+- [ ] Introduce retrieval-assisted chat on top of the `sapient-ai` school-event store.
 - [x] Tighten the frontend demo flow so inbox actions and timetable overlays feel fully synchronized.
 - [ ] Add a second live scheduling scenario (reschedule / cancellation) beyond the current meeting creation flow.
 

@@ -1,4 +1,4 @@
-name: Deploy insight documentation
+name: Deploy sapient-ai documentation
 
 on:
   push:
@@ -23,11 +23,11 @@ jobs:
       - name: Checkout presentation repository
         uses: actions/checkout@v4
 
-      - name: Checkout source insight repository
+      - name: Checkout source sapient-ai repository
         uses: actions/checkout@v4
         with:
-          repository: KpihX/insight
-          ref: master
+          repository: KpihX/sapient-ai
+          ref: main
           path: source
 
       - name: Setup Python
@@ -40,7 +40,7 @@ jobs:
 
       - name: Materialize linked documentation
         env:
-          INSIGHT_SOURCE_ROOT: ${{ github.workspace }}/source
+          SAPIENT_SOURCE_ROOT: ${{ github.workspace }}/source
         run: python scripts/materialize_docs.py
 
       - name: Upload pages artifact

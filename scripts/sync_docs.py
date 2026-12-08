@@ -42,7 +42,7 @@ def copy_file(source_root: Path, destination_root: Path, source_rel: str, destin
 
 def main() -> None:
     presentation_root = Path(__file__).resolve().parents[1]
-    source_root = Path(os.environ.get("INSIGHT_SOURCE_ROOT", presentation_root.parent)).resolve()
+    source_root = Path(os.environ.get("SAPIENT_SOURCE_ROOT", presentation_root.parent)).resolve()
 
     for source_rel, destination_rel in DOC_MAP.items():
         copy_file(source_root, presentation_root, source_rel, destination_rel)
